@@ -203,6 +203,66 @@ Q20.List each customer's most recent Order_Date alongside their total lifetime s
 SELECT c.Customer_ID, c.Name, MAX(o.Order_Date) AS most_recent_order, ROUND(SUM(o.Total_Amount), 2) AS lifetime_spend FROM customers c JOIN orders o ON c.Customer_ID = o.Customer_ID GROUP BY c.Customer_ID, c.Name ORDER BY lifetime_spend DESC;
 
  <img src="images/q.20.png"  width="1000"/>
+Q21.	Top 2 books per genre by revenue.
+
+WITH book_rev AS (SELECT b.Genre, b.Title, ROUND(SUM(o.Total_Amount), 2) AS rev, DENSE_RANK() OVER (PARTITION BY b.Genre ORDER BY SUM(o.Total_Amount) DESC) AS rnk FROM orders o JOIN books b ON o.Book_ID = b.Book_ID GROUP BY b.Genre, b.Book_ID, b.Title) SELECT Genre, Title, rev FROM book_rev WHERE rnk <= 2 ORDER BY Genre, rnk LIMIT 12;
+
+ <img src="images/q.21.png"  width="1000"/>
+
+Q22.	Running revenue for the first 10 orders.
+
+SELECT Order_ID, Order_Date, Total_Amount, ROUND(SUM(Total_Amount) OVER (ORDER BY Order_Date, Order_ID), 2) AS running_rev FROM orders ORDER BY Order_Date, Order_ID LIMIT 10;
+
+ <img src="images/q.22.png"  width="1000"/>
+
+Q23.	Previous order comparison for customer 195.
+
+SELECT Order_ID, Order_Date, Total_Amount, LAG(Total_Amount) OVER (ORDER BY Order_Date, Order_ID) AS prev_amt FROM orders WHERE Customer_ID = 195 ORDER BY Order_Date, Order_ID;
+
+ <img src="images/q.23.png"  width="1000"/>
+ 
+Q24.	Last 6 months MoM revenue growth.
+
+WITH m AS (SELECT DATE_FORMAT(Order_Date, '%Y-%m') AS ym, ROUND(SUM(Total_Amount), 2) AS rev FROM orders GROUP BY ym) SELECT ym, rev, ROUND((rev - LAG(rev) OVER (ORDER BY ym)) * 100.0 / NULLIF(LAG(rev) OVER (ORDER BY ym), 0), 2) AS mom_pct FROM m ORDER BY ym DESC LIMIT 6;
+
+ <img src="images/q.24.png"  width="1000"/>
+
+Q25.	Top-selling book in 3 countries (India, Denmark, Japan).
+
+WITH cb AS (SELECT c.Country, b.Title, SUM(o.Quantity) AS qty, ROW_NUMBER() OVER (PARTITION BY c.Country ORDER BY SUM(o.Quantity) DESC) AS rn FROM orders o JOIN customers c ON o.Customer_ID = c.Customer_ID JOIN books b ON o.Book_ID = b.Book_ID WHERE c.Country IN ('India', 'Denmark', 'Japan') GROUP BY c.Country, b.Book_ID, b.Title) SELECT Country, Title, qty FROM cb WHERE rn = 1;
+
+ <img src="images/q.25.png"  width="1000"/>
+
+Q26.	Spend quartiles summary (4 rows).
+
+WITH cs AS (SELECT Customer_ID, SUM(Total_Amount) AS spend FROM orders GROUP BY Customer_ID), t AS (SELECT spend, NTILE(4) OVER (ORDER BY spend DESC) AS q FROM cs) SELECT q, COUNT(*) AS cust_cnt, ROUND(AVG(spend), 2) AS avg_spend FROM t GROUP BY q ORDER BY q;
+
+ <img src="images/q.26.png"  width="1000"/>
+
+Q27.	Top 5 customers by active order months.
+
+SELECT Customer_ID, COUNT(DISTINCT DATE_FORMAT(Order_Date, '%Y-%m')) AS active_months FROM orders GROUP BY Customer_ID ORDER BY active_months DESC, Customer_ID LIMIT 5;
+
+ <img src="images/q.27.png"  width="1000"/>
+
+Q28.	Top 5 books by genre revenue share %.
+
+WITH br AS (SELECT b.Genre, b.Title, SUM(o.Total_Amount) AS rev FROM orders o JOIN books b ON o.Book_ID = b.Book_ID GROUP BY b.Genre, b.Book_ID, b.Title) SELECT Genre, Title, ROUND(rev * 100.0 / SUM(rev) OVER (PARTITION BY Genre), 2) AS share_pct FROM br ORDER BY share_pct DESC LIMIT 5;
+
+ <img src="images/q.28.png"  width="1000"/>
+
+Q29.	Top 5 out-of-stock books with sales.
+
+SELECT b.Book_ID, b.Title, SUM(o.Quantity) AS sold FROM books b JOIN orders o ON b.Book_ID = o.Book_ID WHERE b.Stock = 0 GROUP BY b.Book_ID, b.Title ORDER BY sold DESC LIMIT 5;
+
+ <img src="images/q.29.png"  width="1000"/>
+
+Q30.	Customer tier counts (3 rows).
+
+WITH s AS (SELECT c.Customer_ID, COALESCE(SUM(o.Total_Amount), 0) AS spend FROM customers c LEFT JOIN orders o ON c.Customer_ID = o.Customer_ID GROUP BY c.Customer_ID) SELECT CASE WHEN spend >= 1000 THEN 'VIP' WHEN spend >= 400 THEN 'Regular' ELSE 'Low' END AS tier, COUNT(*) AS cnt FROM s GROUP BY tier ORDER BY cnt DESC;
+
+ <img src="images/q.30.png"  width="1000"/>
+
  
 ## Advantages
 - Centralised data: Books, customers, and orders are stored in one relational database instead of scattered spreadsheets or manual registers.
