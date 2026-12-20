@@ -78,8 +78,9 @@ The database is normalized, uses primary and foreign keys to maintain data integ
 | Quantity | INT | Number of book units ordered (NOT NULL) |
 | Total_Amount | DECIMAL(10,2) | Total order amount (NOT NULL) |
 
+## SQL QUERIES AND OUTPUTS
 
-
+#Q.1
 
 
 ## Advantages
