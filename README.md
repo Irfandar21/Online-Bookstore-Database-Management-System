@@ -82,7 +82,9 @@ The database is normalized, uses primary and foreign keys to maintain data integ
 
 Q1.  List all columns for books in the Fantasy genre, ordered by Price from highest to lowest.
 
-#.SELECT * FROM books WHERE Genre = 'Fantasy' ORDER BY Price DESC;
+SELECT * FROM books WHERE Genre = 'Fantasy' ORDER BY Price DESC;
+
+<img src="images/q.1.png"  width="1000"/>
 
 ## Advantages
 - Centralised data: Books, customers, and orders are stored in one relational database instead of scattered spreadsheets or manual registers.
