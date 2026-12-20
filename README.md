@@ -77,3 +77,32 @@ The database is normalized, uses primary and foreign keys to maintain data integ
 | Order_Date | DATE | Date the order was placed |
 | Quantity | INT | Number of book units ordered (NOT NULL) |
 | Total_Amount | DECIMAL(10,2) | Total order amount (NOT NULL) |
+
+
+
+
+
+## Advantages
+- Centralised data: Books, customers, and orders are stored in one relational database instead of scattered spreadsheets or manual registers.
+- Less redundancy: Tables are linked by foreign keys (`Customer_ID` and `Book_ID`), so customer details and book metadata are stored once.
+- Data integrity: Primary keys, foreign keys, and `UNIQUE` constraints (such as on customer emails) protect referential consistency across records.
+- Rich sample dataset: Pre-loaded with 500 records per table (1,500 rows total) across 2022–2024 orders so real filtering, joins, and trends can be tested immediately.
+- Inventory & customer visibility: Tracks stock levels, out-of-stock risk, genres, and buyer locations across cities and countries.
+- Fast analytics: Joins, aggregations, CTEs, and window functions support genre revenue shares, MoM growth, customer quartiles, and tiering.
+
+## Limitations
+- No user interface: Operates purely through SQL scripts and the MySQL CLI with no web storefront or admin portal.
+- No security or user roles: Lacks authentication, role-based access control, encryption, and audit logging.
+- Simplified checkout model: Does not include separate order-line items, payments, discounts, taxes, or shipment statuses.
+- No automatic stock/total enforcement: Placing or updating orders does not automatically decrement `Stock` or validate `Total_Amount` against `Price * Quantity`.
+- Static sample data: Customer phone numbers follow a sequential pattern, and historical order dates are fixed rather than streamed in real time.
+
+## Future Scope
+- Web or mobile storefront: Build a front end with separate logins for customers, catalog managers, and admins.
+- Triggers and stored procedures: Automatically decrement book stock on orders, block overselling, and recalculate order totals.
+- Expanded schema: Add `authors`, `publishers`, `order_items`, `payments`, `reviews`, and `shipping` tables.
+- Payment and invoicing: Integrate gateways, store transaction histories, and generate receipts or refund records.
+- Dashboards and security: Connect Power BI/Excel live views for revenue and stock alerts, and add TLS, RBAC, and automated backups.
+
+## Conclusion
+The Online Bookstore Database Management System establishes a clean, normalized MySQL foundation for managing books, customers, and orders while providing a practical dataset for SQL analytics. Adding a front end, automated integrity rules, and payment/inventory workflows would turn it into a production-ready commerce backend.
