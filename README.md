@@ -86,6 +86,10 @@ SELECT * FROM books WHERE Genre = 'Fantasy' ORDER BY Price DESC;
 
 <img src="images/q.1.png"  width="1000"/>
 
+Q2.  Find the total number of customers and how many distinct countries they come from.
+
+SELECT COUNT(*) AS total_customers, COUNT(DISTINCT Country) AS distinct_countries FROM customers;
+<img src="images/q.2.png"  width="1000"/>
 ## Advantages
 - Centralised data: Books, customers, and orders are stored in one relational database instead of scattered spreadsheets or manual registers.
 - Less redundancy: Tables are linked by foreign keys (`Customer_ID` and `Book_ID`), so customer details and book metadata are stored once.
