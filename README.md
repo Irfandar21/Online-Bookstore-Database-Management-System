@@ -92,11 +92,56 @@ SELECT COUNT(*) AS total_customers, COUNT(DISTINCT Country) AS distinct_countrie
 
 <img src="images/q.2.png"  width="1000"/>
 
-Q3. Retrieve all orders placed in 2024 where Quantity is greater than or equal to 5.
+Q3. Retrieve all orders placed in 2024 where Quantity is greater than or equal to 9.
 
-SELECT * FROM orders WHERE YEAR(Order_Date) = 2024 AND Quantity >= 5;
+SELECT * FROM orders WHERE YEAR(Order_Date) = 2024 AND Quantity >= 9;
 
 <img src="images/q.3.png"  width="1000"/>
+
+Q4.  Find the top 10 most expensive books (Book_ID, Title, Author, Price).
+
+   SELECT Book_ID, Title, Author, Price FROM books ORDER BY Price DESC LIMIT 10;
+   
+   <img src="images/q.4.png"  width="1000"/>
+
+Q5. List all books that are currently out of stock (Stock = 0).
+
+ <img src="images/q.5.png"  width="1000"/>
+Q6. Find all customers whose Email ends with r@gmail.com, sorted alphabetically by Name.
+ <img src="images/q.6.png"  width="1000"/>
+Q7. Calculate the total revenue (SUM(Total_Amount)), average order value, and maximum single-order amount across orders.
+ <img src="images/q.7.png"  width="1000"/>
+Q8. Count how many books were published in each Genre.
+ <img src="images/q.8.png"  width="1000"/>
+
+Q9. Find all orders with Total_Amount between 130 and 150 (inclusive), ordered by Order_Date.
+
+ <img src="images/q.9.png"  width="1000"/>
+Q10. List the distinct Country values that have at least 5 customers.
+
+ <img src="images/q.10.png"  width="1000"/>
+Q11.  Retrieve each order's Order_ID, Order_Date, customer Name, book Title, Quantity, and Total_Amount.
+
+ <img src="images/q.11.png"  width="1000"/>
+ 
+Q12.Calculate total revenue generated per Genre (using orders joined with books).
+ <img src="images/q.12.png"  width="1000"/>
+Q13.Find the top 5 customers by total spending (SUM(Total_Amount)), including their Customer_ID, Name, and Country.
+ <img src="images/q.13.png"  width="1000"/>
+Q14. List all books that have never been ordered (LEFT JOIN or NOT EXISTS).
+ <img src="images/q.14.png"  width="1000"/>
+Q15.  Find customers who have placed more than 3 orders, along with their order count and total quantity purchased.
+ <img src="images/q.15.png"  width="1000"/>
+Q16. Calculate monthly revenue and order counts for 2023 and 2024, grouped by year and month.
+ <img src="images/q.16.png"  width="1000"/>
+Q17. Find authors whose books have generated more than 1,000 in total Total_Amount.
+ <img src="images/q.17.png"  width="1000"/>
+Q18. Identify orders where Total_Amount differs from books.Price * orders.Quantity (check for pricing/rounding discrepancies).
+ <img src="images/q.18.png"  width="1000"/>
+Q19. Find the average Price of books in each Genre, and return only genres whose average price is above the overall dataset average price.
+ <img src="images/q.19.png"  width="1000"/>
+Q20.List each customer's most recent Order_Date alongside their total lifetime spend.
+ <img src="images/q.20.png"  width="1000"/>
 ## Advantages
 - Centralised data: Books, customers, and orders are stored in one relational database instead of scattered spreadsheets or manual registers.
 - Less redundancy: Tables are linked by foreign keys (`Customer_ID` and `Book_ID`), so customer details and book metadata are stored once.
