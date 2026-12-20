@@ -106,42 +106,104 @@ Q4.  Find the top 10 most expensive books (Book_ID, Title, Author, Price).
 
 Q5. List all books that are currently out of stock (Stock = 0).
 
+SELECT * FROM books WHERE Stock = 0;
+
  <img src="images/q.5.png"  width="1000"/>
+ 
 Q6. Find all customers whose Email ends with r@gmail.com, sorted alphabetically by Name.
- <img src="images/q.6.png"  width="1000"/>
+
+SELECT * FROM customers WHERE Email LIKE 'r%@gmail.com' ORDER BY Name ASC;
+
+
+<img src="images/q.6.png"  width="1000"/>
+
 Q7. Calculate the total revenue (SUM(Total_Amount)), average order value, and maximum single-order amount across orders.
+
+SELECT ROUND(SUM(Total_Amount), 2) AS total_revenue, ROUND(AVG(Total_Amount), 2) AS avg_order_value, MAX(Total_Amount) AS max_order_amount FROM orders;
+
  <img src="images/q.7.png"  width="1000"/>
+ 
 Q8. Count how many books were published in each Genre.
+
+SELECT Genre, COUNT(*) AS book_count FROM books GROUP BY Genre ORDER BY book_count DESC;
+
  <img src="images/q.8.png"  width="1000"/>
 
 Q9. Find all orders with Total_Amount between 130 and 150 (inclusive), ordered by Order_Date.
 
+SELECT * FROM orders WHERE Total_Amount BETWEEN 130 AND 150 ORDER BY Order_Date;
+
  <img src="images/q.9.png"  width="1000"/>
+ 
 Q10. List the distinct Country values that have at least 5 customers.
 
+SELECT Country, COUNT(*) AS customer_count FROM customers GROUP BY Country HAVING COUNT(*) >= 5 ORDER BY customer_count DESC;
+
  <img src="images/q.10.png"  width="1000"/>
+ 
 Q11.  Retrieve each order's Order_ID, Order_Date, customer Name, book Title, Quantity, and Total_Amount.
+
+SELECT o.Order_ID, o.Order_Date, c.Name, b.Title, o.Quantity, o.Total_Amount FROM orders o JOIN customers c ON o.Customer_ID = c.Customer_ID JOIN books b ON o.Book_ID = b.Book_ID;
 
  <img src="images/q.11.png"  width="1000"/>
  
 Q12.Calculate total revenue generated per Genre (using orders joined with books).
+
+SELECT b.Genre, ROUND(SUM(o.Total_Amount), 2) AS total_revenue FROM orders o JOIN books b ON o.Book_ID = b.Book_ID GROUP BY b.Genre ORDER BY total_revenue DESC;
+
  <img src="images/q.12.png"  width="1000"/>
+
+ 
 Q13.Find the top 5 customers by total spending (SUM(Total_Amount)), including their Customer_ID, Name, and Country.
+
+SELECT c.Customer_ID, c.Name, c.Country, ROUND(SUM(o.Total_Amount), 2) AS total_spent FROM orders o JOIN customers c ON o.Customer_ID = c.Customer_ID GROUP BY c.Customer_ID, c.Name, c.Country ORDER BY total_spent DESC LIMIT 5;
+
+
  <img src="images/q.13.png"  width="1000"/>
+ 
 Q14. List all books that have never been ordered (LEFT JOIN or NOT EXISTS).
+
+SELECT b.Book_ID, b.Title, b.Author, b.Genre FROM books b LEFT JOIN orders o ON b.Book_ID = o.Book_ID WHERE o.Order_ID IS NULL;
+
  <img src="images/q.14.png"  width="1000"/>
+ 
 Q15.  Find customers who have placed more than 3 orders, along with their order count and total quantity purchased.
+
+SELECT c.Customer_ID, c.Name, COUNT(o.Order_ID) AS order_count, SUM(o.Quantity) AS total_quantity FROM orders o JOIN customers c ON o.Customer_ID = c.Customer_ID GROUP BY c.Customer_ID, c.Name HAVING COUNT(o.Order_ID) > 3 ORDER BY order_count DESC;
+
  <img src="images/q.15.png"  width="1000"/>
+ 
 Q16. Calculate monthly revenue and order counts for 2023 and 2024, grouped by year and month.
+
+SELECT YEAR(Order_Date) AS yr, MONTH(Order_Date) AS mn, COUNT(*) AS order_count, ROUND(SUM(Total_Amount), 2) AS monthly_revenue FROM orders WHERE YEAR(Order_Date) IN (2023, 2024) GROUP BY YEAR(Order_Date), MONTH(Order_Date) ORDER BY yr, mn;
+
  <img src="images/q.16.png"  width="1000"/>
+ 
 Q17. Find authors whose books have generated more than 1,000 in total Total_Amount.
+
+SELECT b.Author, ROUND(SUM(o.Total_Amount), 2) AS total_revenue FROM orders o JOIN books b ON o.Book_ID = b.Book_ID GROUP BY b.Author HAVING SUM(o.Total_Amount) > 1000 ORDER BY total_revenue DESC;
+
  <img src="images/q.17.png"  width="1000"/>
+
+ 
 Q18. Identify orders where Total_Amount differs from books.Price * orders.Quantity (check for pricing/rounding discrepancies).
+
+SELECT o.Order_ID, o.Quantity, b.Price, ROUND(b.Price * o.Quantity, 2) AS expected_total, o.Total_Amount FROM orders o JOIN books b ON o.Book_ID = b.Book_ID WHERE ABS(o.Total_Amount - (b.Price * o.Quantity)) > 0.01;
+
  <img src="images/q.18.png"  width="1000"/>
+ 
 Q19. Find the average Price of books in each Genre, and return only genres whose average price is above the overall dataset average price.
+
+SELECT Genre, ROUND(AVG(Price), 2) AS avg_genre_price FROM books GROUP BY Genre HAVING AVG(Price) > (SELECT AVG(Price) FROM books) ORDER BY avg_genre_price DESC;
+
  <img src="images/q.19.png"  width="1000"/>
+ 
 Q20.List each customer's most recent Order_Date alongside their total lifetime spend.
+
+SELECT c.Customer_ID, c.Name, MAX(o.Order_Date) AS most_recent_order, ROUND(SUM(o.Total_Amount), 2) AS lifetime_spend FROM customers c JOIN orders o ON c.Customer_ID = o.Customer_ID GROUP BY c.Customer_ID, c.Name ORDER BY lifetime_spend DESC;
+
  <img src="images/q.20.png"  width="1000"/>
+ 
 ## Advantages
 - Centralised data: Books, customers, and orders are stored in one relational database instead of scattered spreadsheets or manual registers.
 - Less redundancy: Tables are linked by foreign keys (`Customer_ID` and `Book_ID`), so customer details and book metadata are stored once.
