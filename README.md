@@ -41,6 +41,9 @@ The database is normalized, uses primary and foreign keys to maintain data integ
 | Language | SQL (DDL, DML & DQL) |
 | Client/IDE | MySQL Workbench / MySQL CLI |
 | Version Control | Git & GitHub |
+## Online Bookstore Management ER Diagram
+
+<img src="images/firstimg.png"  width="1000"/>
 
 ## Database Design
 
