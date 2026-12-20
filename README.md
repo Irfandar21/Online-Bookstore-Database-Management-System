@@ -1,3 +1,8 @@
+<img src="images/ER-diagram"  width="1000"/>
+
+
+
+
 # Online-Bookstore-Database-Management-System
 
 ## Overview
